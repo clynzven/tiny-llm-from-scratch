@@ -1,0 +1,11 @@
+[package]
+name = "tiny-llm"
+version = "0.1.0"
+edition = "2021"
+description = "Tiny LLM from Scratch in Rust: ClynzVen Code Academy course project (no dependencies)"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3

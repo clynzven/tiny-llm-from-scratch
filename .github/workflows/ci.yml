@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: ['01','02','03','04','05','06','07','08','09','10','11','12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: final passes tests, clippy and rustfmt
+        working-directory: code/lesson-${{ matrix.lesson }}/final
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test --quiet
+      - name: starter compiles (its tests fail until you write the functions)
+        working-directory: code/lesson-${{ matrix.lesson }}/starter
+        run: cargo test --no-run --quiet

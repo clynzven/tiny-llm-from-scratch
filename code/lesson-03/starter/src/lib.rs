@@ -1,0 +1,8 @@
+//! Tiny LLM from Scratch in Rust (ClynzVen Code Academy).
+pub mod bigram;
+pub mod rng;
+pub mod sampling;
+pub mod vocab;
+
+/// The story corpus every lesson trains on (original text written for this course).
+pub const CORPUS: &str = include_str!("../data/stories.txt");
